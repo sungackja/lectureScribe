@@ -2,7 +2,7 @@
 
 **강의 영상과 음성을 내 PC에서 녹취하고, 수정한 결과를 문서와 자막으로 저장하는 Windows 프로그램입니다.**
 
-현재 로컬 프로그램 버전: **0.4.0** · 문서 정리일: **2026-10-19**
+**v0.4.1** · Windows 10/11 x64 · 2026-12-13
 
 이 저장소는 LectureScribe의 제작 내용과 사용 방법, Windows 설치 파일을 제공합니다. 모델·강의 원본·녹취 원문은 포함하지 않습니다.
 
@@ -17,7 +17,7 @@ LectureScribe는 강의 파일을 여러 개 등록하고 NVIDIA GPU, Intel 내�
 | 영상·음성 등록 | MP4, MP3, WAV, M4A, MKV 파일 추가 및 끌어놓기 |
 | 여러 파일 처리 | 대기열에 등록하고 순차 전사 |
 | 장치 선택 | NVIDIA GPU, Intel GPU, CPU 자동 선택 및 수동 지정 |
-| 전사 엔진 | Whisper 계열 4종은 CUDA, OpenVINO 또는 CPU INT8로 실행; Qwen3-ASR-1.7B는 NVIDIA CUDA 사용 |
+| 전사 엔진 | Whisper 계열 4종은 CUDA, OpenVINO 또는 CPU INT8로 실행하고 Qwen3-ASR-1.7B는 NVIDIA CUDA 사용 |
 | 언어 선택 | 한국어, 영어, 일본어, 자동 감지 |
 | 진행 상태 | 처리 위치, 경과 시간, 속도와 예상 남은 시간 표시 |
 | 녹취 편집 | 문장 검색, 더블클릭 수정, 원본과 수정본 비교 |
@@ -31,15 +31,15 @@ LectureScribe는 강의 파일을 여러 개 등록하고 NVIDIA GPU, Intel 내�
 
 ## 사용하는 순서
 
-1. [Windows 휴대용 ZIP을 내려받아 압축 해제](https://github.com/sungackja/lectureScribe/releases/latest/download/LectureScribe-v0.4.0-Windows.zip)한 뒤 `LectureScribe\LectureScribe.exe`를 실행합니다. 개발 소스가 있는 경우 `run.bat`도 사용할 수 있습니다.
+1. [Windows 설치 파일을 내려받아](https://github.com/sungackja/lectureScribe/releases/download/v0.4.1/LectureScribe-v0.4.1-Setup.exe) 실행하고, 설치가 끝나면 LectureScribe를 엽니다.
 2. 강의 영상이나 음성 파일을 추가합니다.
-3. 모델과 언어를 선택합니다. 기본 설정은 **Large-v3 Turbo / 한국어 / FP16**입니다.
+3. 모델과 언어를 선택합니다. 처음에는 **Large-v3 Turbo / 한국어 / 자동 선택**을 권장합니다.
 4. 모델이 없으면 예상 다운로드 용량과 저장 위치를 확인하고 다운로드에 동의합니다.
 5. **전사 시작**을 누르고 완료된 녹취를 확인합니다.
 6. 문장을 두 번 클릭해 수정합니다. JSON에는 원본 `text`와 수정본 `edited_text`가 구분되어 저장됩니다.
 7. **내보내기**에서 원하는 문서 또는 자막 형식을 선택합니다.
 
-휴대용 ZIP에는 앱 실행 파일과 필요한 라이브러리가 포함됩니다. `_internal` 폴더를 포함한 전체 폴더를 유지해야 합니다. 전사 모델은 배포 파일에 포함하지 않으며 사용자 캐시에 별도로 저장합니다.
+설치 파일은 121.8 MB입니다. 전사 모델은 처음 사용할 때 내려받고 같은 Windows 계정에서 다시 사용할 수 있습니다.
 
 ## 지원 모델
 
@@ -53,7 +53,13 @@ LectureScribe는 강의 파일을 여러 개 등록하고 NVIDIA GPU, Intel 내�
 
 용량은 프로그램에 표시하는 추정값이며 실행 환경과 설치 패키지 용량은 별도입니다.
 
-Whisper 모델은 NVIDIA GPU에서 CTranslate2/CUDA, CPU에서 CTranslate2 INT8, Intel GPU에서 별도의 OpenVINO FP16 변환 모델을 사용합니다. CPU와 Intel GPU용 모델 파일은 NVIDIA용 파일과 별도 캐시에 저장됩니다. 장치 기본값은 **자동**이며 NVIDIA GPU → Intel GPU → CPU 순서로 준비된 장치를 선택합니다. 연산 장치 메뉴에서 이를 직접 바꿀 수 있습니다.
+Whisper는 NVIDIA GPU에서 CTranslate2/CUDA를, CPU에서 기본적으로 CTranslate2 INT8을 사용합니다. Intel GPU는 별도의 OpenVINO 모델을 사용합니다. 해당 모델이 이미 저장돼 있다면 **CPU → OpenVINO**를 선택해 다시 내려받지 않고 쓸 수 있습니다.
+
+### 노트북에서 장치 선택하기
+
+- **자동 선택**은 사용 가능한 NVIDIA GPU를 먼저 찾습니다. 8세대 Intel Core 또는 구형 HD/UHD 500·600 계열에서 CUDA를 쓸 수 없으면 CPU를 우선합니다.
+- Optimus 노트북은 화면을 출력하는 장치와 CUDA 연산 장치를 따로 확인합니다. 전원 모드를 변경했다면 **장치 진단 → 장치 다시 검색**을 누릅니다.
+- **연산 장치**에서 NVIDIA GPU, Intel 내장 GPU 또는 CPU를 직접 지정할 수 있습니다. 전사에 실패하면 **장치 진단 → 진단 복사**로 인식된 장치와 상태를 확인하세요.
 
 Whisper 계열에는 beam size, VAD, 전문용어 설정을 적용할 수 있습니다. 기본 beam size는 5입니다. Qwen은 별도 실행 환경을 사용하고 음성을 60초씩 나누어 처리합니다. Qwen의 타임스탬프는 청크 범위이며, Whisper 설정인 beam size·VAD·전문용어는 Qwen에 적용되지 않습니다.
 
@@ -61,11 +67,11 @@ Whisper 계열에는 beam size, VAD, 전문용어 설정을 적용할 수 있습
 
 실제 검증 환경은 **Windows 11 Pro x64 / Intel Core i5-14400F / RAM 48GB / RTX 5060 Ti 8GB급**입니다. 이는 검증한 PC의 사양이며 최소 요구 사양을 의미하지 않습니다. Intel Core i5-14400F에는 내장 GPU가 없어 Intel GPU 추론은 이 PC에서 실기기로 시험하지 못했습니다. Intel GPU를 사용할 때는 호환되는 Intel 그래픽 드라이버가 필요합니다.
 
-[Windows 10/11 x64 휴대용 ZIP 다운로드 →](https://github.com/sungackja/lectureScribe/releases/latest/download/LectureScribe-v0.4.0-Windows.zip)
+[Windows 10/11 x64 설치 파일 다운로드 · v0.4.1 · 121.8 MB →](https://github.com/sungackja/lectureScribe/releases/download/v0.4.1/LectureScribe-v0.4.1-Setup.exe)
 
-ZIP을 압축 해제한 뒤 폴더 안의 실행 파일을 실행합니다. Whisper 모델은 첫 전사 때 별도로 내려받습니다. CPU 사용은 별도 CUDA 설치가 필요하지 않으며, Intel GPU에는 OpenVINO GPU 플러그인이 인식하는 Intel 그래픽 장치와 드라이버가 필요합니다.
+`LectureScribe-v0.4.1-Setup.exe`를 실행합니다. CPU와 Intel GPU용 실행 환경이 포함돼 있습니다. Intel GPU를 사용하려면 호환 드라이버가 필요합니다. NVIDIA 가속에 필요한 구성 요소가 없으면 앱에서 동의를 받고 약 1.26 GB를 한 번 내려받습니다. 중단된 다운로드는 이어받으며 설치 전에 SHA-256을 확인합니다.
 
-개발 소스 또는 전체 배포 파일이 있는 경우 다음 스크립트를 사용합니다.
+개발 소스가 있는 경우 다음 스크립트를 사용합니다.
 
 | 목적 | 실행 방법 |
 |---|---|
@@ -73,15 +79,15 @@ ZIP을 압축 해제한 뒤 폴더 안의 실행 파일을 실행합니다. Whis
 | 앱 실행 | `run.bat` |
 | Qwen 실행 환경 설치 | Python 3.12 또는 uv 준비 후 `setup_qwen.bat` |
 | Windows 실행 파일 빌드 | `build.bat` |
-| 배포 ZIP 생성 | `.venv\Scripts\python.exe tools\package_release.py` |
+| Windows 설치 파일 빌드 | `build.bat` 실행 후 Inno Setup 6으로 `tools\LectureScribe.iss` 컴파일 |
 | GPU 진단 | `.venv\Scripts\python.exe main.py --diagnose` |
 | 자동 검사 | `.venv\Scripts\python.exe -m unittest discover -s tests -v` |
 
-기본 Whisper 환경은 별도의 시스템 CUDA Toolkit, PyTorch 또는 FFmpeg 프로그램 설치 없이 패키지에 포함된 CUDA DLL과 PyAV를 사용합니다. **Qwen을 사용할 때는 PyTorch를 포함한 별도 환경 설치가 필요합니다.**
+Whisper용으로 시스템에 CUDA Toolkit, PyTorch 또는 FFmpeg를 따로 설치할 필요는 없습니다. **Qwen은 PyTorch를 포함한 별도 실행 환경이 필요합니다.**
 
 ## 어떻게 만들었나요?
 
-Python으로 화면, GPU 작업, 저장·내보내기 기능을 나누어 구현했습니다.
+Python으로 화면, 전사 작업, 저장·내보내기 기능을 나누어 구현했습니다.
 
 ```text
 강의 파일 추가
@@ -90,7 +96,7 @@ PyAV로 파일 길이와 오디오 정보 확인
     ↓
 대기열에서 파일을 순차 처리
     ↓
-별도 GPU 작업 프로세스에서 Whisper 또는 Qwen 실행
+별도 전사 프로세스에서 Whisper 또는 Qwen 실행
     ↓
 발화별 결과와 진행 상태를 앱 화면으로 전달
     ↓
@@ -103,11 +109,11 @@ TXT · DOCX · JSON 자동 저장
 |---|---|
 | PySide6 / Qt | 데스크톱 화면, 파일 등록, 대기열, 녹취 편집 |
 | faster-whisper / CTranslate2 | Whisper 모델의 CUDA 또는 CPU INT8 추론 |
-| OpenVINO GenAI | Intel GPU의 Whisper FP16 추론 |
+| OpenVINO GenAI | Intel GPU에서 Whisper 실행 및 CPU에서 기존 OpenVINO 모델 재사용 |
 | Qwen-ASR / PyTorch | Qwen 모델의 CUDA/BF16 추론 |
 | PyAV | 영상·음성 파일의 미디어 정보와 오디오 처리 |
 | python-docx | Word 문서 생성 |
-| PyInstaller | Windows 폴더형 실행 파일 배포 |
+| PyInstaller · Inno Setup | Windows 실행 파일 빌드 및 설치 파일 제작 |
 
 화면과 전사 작업을 별도 프로세스로 분리해 장치 추론 오류가 화면까지 종료시키는 것을 줄였습니다. 같은 작업 프로세스에서 모델을 재사용하며, JSON은 임시 파일에 작성한 뒤 교체합니다. 중지 시 저장된 부분 결과를 보존하고, 재시도는 파일 처음부터 새 작업으로 처리합니다.
 
@@ -129,7 +135,7 @@ TXT · DOCX · JSON 자동 저장
 
 CPU 성능은 Intel Core i5-14400F에서 Large-v3 Turbo INT8로 한국어 음성 47.1초를 처리했을 때 추론 14.4초(RTF 0.306)였습니다. CPU로도 실시간보다 빠르게 끝났지만, 이 수치는 짧은 테스트 음성 결과라 다른 프로세서나 긴 강의의 속도를 보장하지 않습니다.
 
-기존 검증 기록에는 한국어 합성 음성 약 47초의 WAV/MP4 GPU 전사, 자동 문서 저장, 편집·중지·재시도, 오류 후 다음 파일 처리, 패키징된 EXE의 오프라인 전사와 화면 렌더 검사가 포함되어 있습니다. 이 문서 정리 과정에서 GPU 전사를 새로 실행한 것은 아닙니다.
+기존 검증 기록에는 한국어 합성 음성 약 47초의 WAV/MP4 GPU 전사, 자동 문서 저장, 편집·중지·재시도, 오류 후 다음 파일 처리, 패키징된 EXE의 오프라인 전사와 화면 렌더 검사가 포함되어 있습니다. v0.4.1에서는 설치와 제거, 약 47초의 한국어 합성 음성을 활용한 CPU OpenVINO 및 RTX 5060 Ti CUDA 전사를 확인했습니다. Optimus 장치 선택은 모의 환경에서 검증했으며, 8세대 Core 노트북과 Intel GPU 실기기는 추가 확인이 필요합니다.
 
 ## 저장 위치와 개인정보
 
@@ -137,6 +143,7 @@ CPU 성능은 Intel Core i5-14400F에서 Large-v3 Turbo INT8로 한국어 음성
 
 ```text
 LectureScribe/
+├─ runtimes/               선택 설치한 NVIDIA 구성 요소
 ├─ models/                 다운로드한 전사 모델
 ├─ qwen-asr-env/            Qwen 전용 실행 환경
 ├─ jobs/작업ID/
@@ -164,6 +171,7 @@ LectureScribe/
 
 | 버전 | 주요 변경 |
 |---|---|
+| [0.4.1](https://github.com/sungackja/lectureScribe/releases/tag/v0.4.1) | Windows 설치 파일 경량화, NVIDIA 선택 설치, Optimus 장치 검색 개선, 구형 노트북 CPU 우선 선택, OpenVINO 모델 재사용과 진단 개선 |
 | 0.4.0 | NVIDIA·Intel GPU·CPU 자동 선택 및 수동 지정, CPU INT8 Whisper, Intel GPU OpenVINO Whisper |
 | 0.3.0 | Qwen3-ASR-1.7B 추가, 전용 실행 환경 연결, 기존 모델 캐시 재사용 |
 | 0.2.2 | 다운로드 바이트 집계 보완, Windows 콘솔의 UTF-8 결과 기록 개선 |
