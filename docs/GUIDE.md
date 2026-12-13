@@ -2,7 +2,7 @@
 
 **강의 영상과 음성을 내 PC에서 녹취하고, 수정한 결과를 문서와 자막으로 저장하는 Windows 프로그램입니다.**
 
-**v0.4.1** · Windows 10/11 x64 · 2026-12-13
+**v0.4.2** · Windows 10/11 x64 · 2026-12-13
 
 이 저장소는 LectureScribe의 제작 내용과 사용 방법, Windows 설치 파일을 제공합니다. 모델·강의 원본·녹취 원문은 포함하지 않습니다.
 
@@ -31,7 +31,7 @@ LectureScribe는 강의 파일을 여러 개 등록하고 NVIDIA GPU, Intel 내�
 
 ## 사용하는 순서
 
-1. [Windows 설치 파일을 내려받아](https://github.com/sungackja/lectureScribe/releases/download/v0.4.1/LectureScribe-v0.4.1-Setup.exe) 실행하고, 설치가 끝나면 LectureScribe를 엽니다.
+1. [Windows 설치 파일을 내려받아](https://github.com/sungackja/lectureScribe/releases/download/v0.4.2/LectureScribe-v0.4.2-Setup.exe) 실행하고, 설치가 끝나면 LectureScribe를 엽니다.
 2. 강의 영상이나 음성 파일을 추가합니다.
 3. 모델과 언어를 선택합니다. 처음에는 **Large-v3 Turbo / 한국어 / 자동 선택**을 권장합니다.
 4. 모델이 없으면 예상 다운로드 용량과 저장 위치를 확인하고 다운로드에 동의합니다.
@@ -58,7 +58,10 @@ Whisper는 NVIDIA GPU에서 CTranslate2/CUDA를, CPU에서 기본적으로 CTran
 ### 노트북에서 장치 선택하기
 
 - **자동 선택**은 사용 가능한 NVIDIA GPU를 먼저 찾습니다. 8세대 Intel Core 또는 구형 HD/UHD 500·600 계열에서 CUDA를 쓸 수 없으면 CPU를 우선합니다.
-- Optimus 노트북은 화면을 출력하는 장치와 CUDA 연산 장치를 따로 확인합니다. 전원 모드를 변경했다면 **장치 진단 → 장치 다시 검색**을 누릅니다.
+- **GeForce MX250**에서는 **장치 진단 → NVIDIA 설치**가 보이면 가속 구성 요소를 설치하고 **Small → NVIDIA GPU → INT8 + FP32**로 짧은 음성을 전사해 보세요. [CTranslate2 연산 정밀도](https://opennmt.net/CTranslate2/quantization.html)에 따라 사용할 수 있는 항목만 표시합니다. 메모리가 부족하면 CPU를 선택하세요. Qwen은 BF16을 지원하는 NVIDIA GPU가 필요합니다.
+- **자동 선택**과 **NVIDIA GPU** 모드는 시작할 때 Windows의 고성능 GPU 목록에서 NVIDIA 장치를 찾아 잠시 연 뒤 CUDA를 초기화합니다. 전원 모드를 변경했다면 **장치 진단 → 장치 다시 검색**을 누릅니다.
+- GPU가 보이지 않으면 **장치 진단 → Windows 그래픽 설정 열기**에서 설치한 `LectureScribe.exe`에 고성능을 지정하고 앱을 다시 시작하세요. Windows 장치 관리자에서 사용 중지된 장치, 누락된 드라이버, 제조사 전원 제한은 별도 확인이 필요합니다.
+- 진단의 `nvidia_wake.opened`는 NVIDIA 그래픽 장치를 열었는지, `cuda_install_available`은 구성 요소를 설치할 수 있는지, `gpu_ready`는 CUDA가 준비됐는지 알려줍니다. 실제 추론은 전사가 완료된 후 확인할 수 있습니다.
 - **연산 장치**에서 NVIDIA GPU, Intel 내장 GPU 또는 CPU를 직접 지정할 수 있습니다. 전사에 실패하면 **장치 진단 → 진단 복사**로 인식된 장치와 상태를 확인하세요.
 
 Whisper 계열에는 beam size, VAD, 전문용어 설정을 적용할 수 있습니다. 기본 beam size는 5입니다. Qwen은 별도 실행 환경을 사용하고 음성을 60초씩 나누어 처리합니다. Qwen의 타임스탬프는 청크 범위이며, Whisper 설정인 beam size·VAD·전문용어는 Qwen에 적용되지 않습니다.
@@ -67,9 +70,11 @@ Whisper 계열에는 beam size, VAD, 전문용어 설정을 적용할 수 있습
 
 실제 검증 환경은 **Windows 11 Pro x64 / Intel Core i5-14400F / RAM 48GB / RTX 5060 Ti 8GB급**입니다. 이는 검증한 PC의 사양이며 최소 요구 사양을 의미하지 않습니다. Intel Core i5-14400F에는 내장 GPU가 없어 Intel GPU 추론은 이 PC에서 실기기로 시험하지 못했습니다. Intel GPU를 사용할 때는 호환되는 Intel 그래픽 드라이버가 필요합니다.
 
-[Windows 10/11 x64 설치 파일 다운로드 · v0.4.1 · 121.8 MB →](https://github.com/sungackja/lectureScribe/releases/download/v0.4.1/LectureScribe-v0.4.1-Setup.exe)
+[Windows 10/11 x64 설치 파일 다운로드 · v0.4.2 · 121.8 MB →](https://github.com/sungackja/lectureScribe/releases/download/v0.4.2/LectureScribe-v0.4.2-Setup.exe)
 
-`LectureScribe-v0.4.1-Setup.exe`를 실행합니다. CPU와 Intel GPU용 실행 환경이 포함돼 있습니다. Intel GPU를 사용하려면 호환 드라이버가 필요합니다. NVIDIA 가속에 필요한 구성 요소가 없으면 앱에서 동의를 받고 약 1.26 GB를 한 번 내려받습니다. 중단된 다운로드는 이어받으며 설치 전에 SHA-256을 확인합니다.
+앱을 종료하고 `LectureScribe-v0.4.2-Setup.exe`를 실행합니다. 같은 Windows 계정에 등록된 이전 설치판은 먼저 제거하며 사용자 데이터 폴더의 녹취와 모델, 설정은 그대로 둡니다. 실행 파일이 사용 중이거나 이전 버전 제거에 실패하면 업데이트가 중단됩니다. ZIP으로 직접 압축 해제한 폴더는 자동으로 삭제하지 않습니다.
+
+CPU와 Intel GPU용 실행 환경이 포함돼 있습니다. Intel GPU를 사용하려면 호환 드라이버가 필요합니다. NVIDIA 가속에 필요한 구성 요소가 없으면 앱에서 동의를 받고 약 1.26 GB를 한 번 내려받습니다. 중단된 다운로드는 이어받으며 설치 전에 SHA-256을 확인합니다.
 
 개발 소스가 있는 경우 다음 스크립트를 사용합니다.
 
@@ -135,7 +140,9 @@ TXT · DOCX · JSON 자동 저장
 
 CPU 성능은 Intel Core i5-14400F에서 Large-v3 Turbo INT8로 한국어 음성 47.1초를 처리했을 때 추론 14.4초(RTF 0.306)였습니다. CPU로도 실시간보다 빠르게 끝났지만, 이 수치는 짧은 테스트 음성 결과라 다른 프로세서나 긴 강의의 속도를 보장하지 않습니다.
 
-기존 검증 기록에는 한국어 합성 음성 약 47초의 WAV/MP4 GPU 전사, 자동 문서 저장, 편집·중지·재시도, 오류 후 다음 파일 처리, 패키징된 EXE의 오프라인 전사와 화면 렌더 검사가 포함되어 있습니다. v0.4.1에서는 설치와 제거, 약 47초의 한국어 합성 음성을 활용한 CPU OpenVINO 및 RTX 5060 Ti CUDA 전사를 확인했습니다. Optimus 장치 선택은 모의 환경에서 검증했으며, 8세대 Core 노트북과 Intel GPU 실기기는 추가 확인이 필요합니다.
+기존 검증 기록에는 한국어 합성 음성 약 47초의 WAV/MP4 GPU 전사, 자동 문서 저장, 편집·중지·재시도, 오류 후 다음 파일 처리, 패키징된 EXE의 오프라인 전사와 화면 렌더 검사가 포함되어 있습니다. v0.4.1에서는 설치와 제거, 약 47초의 한국어 합성 음성을 활용한 CPU OpenVINO 및 RTX 5060 Ti CUDA 전사를 확인했습니다.
+
+v0.4.2는 v0.4.1에서 업그레이드와 사용자 파일 보존을 확인했습니다. RTX 5060 Ti에서 INT8 + FP32, FP32, FP16으로 한국어 샘플을 전사했습니다. MX250의 연산 지원 목록과 Optimus 장치 선택은 모의 환경에서 검증했습니다. 실제 MX250 노트북과 Intel GPU는 추가 확인이 필요합니다.
 
 ## 저장 위치와 개인정보
 
@@ -171,6 +178,7 @@ LectureScribe/
 
 | 버전 | 주요 변경 |
 |---|---|
+| [0.4.2](https://github.com/sungackja/lectureScribe/releases/tag/v0.4.2) | MX250 등 FP16을 사용할 수 없는 GPU 지원, 고성능 NVIDIA 그래픽 장치 열기, 이전 설치판 자동 제거 |
 | [0.4.1](https://github.com/sungackja/lectureScribe/releases/tag/v0.4.1) | Windows 설치 파일 경량화, NVIDIA 선택 설치, Optimus 장치 검색 개선, 구형 노트북 CPU 우선 선택, OpenVINO 모델 재사용과 진단 개선 |
 | 0.4.0 | NVIDIA·Intel GPU·CPU 자동 선택 및 수동 지정, CPU INT8 Whisper, Intel GPU OpenVINO Whisper |
 | 0.3.0 | Qwen3-ASR-1.7B 추가, 전용 실행 환경 연결, 기존 모델 캐시 재사용 |
