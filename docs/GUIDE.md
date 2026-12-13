@@ -2,7 +2,7 @@
 
 **강의 영상과 음성을 내 PC에서 녹취하고, 수정한 결과를 문서와 자막으로 저장하는 Windows 프로그램입니다.**
 
-**v0.4.3** · Windows 10/11 x64 · 2026-12-13
+**v0.4.4** · Windows 10/11 x64 · 2026-12-13
 
 이 저장소는 LectureScribe의 제작 내용과 사용 방법, Windows 설치 파일을 제공합니다. 모델·강의 원본·녹취 원문은 포함하지 않습니다.
 
@@ -31,7 +31,7 @@ LectureScribe는 강의 파일을 여러 개 등록하고 NVIDIA GPU, Intel 내�
 
 ## 사용하는 순서
 
-1. [Windows 설치 파일을 내려받아](https://github.com/sungackja/lectureScribe/releases/download/v0.4.3/LectureScribe-v0.4.3-Setup.exe) 실행하고, 설치가 끝나면 LectureScribe를 엽니다.
+1. [Windows 설치 파일을 내려받아](https://github.com/sungackja/lectureScribe/releases/download/v0.4.4/LectureScribe-v0.4.4-Setup.exe) 실행하고, 설치가 끝나면 LectureScribe를 엽니다.
 2. 강의 영상이나 음성 파일을 추가합니다.
 3. 모델과 언어를 선택합니다. 처음에는 **Large-v3 Turbo / 한국어 / 자동 선택**을 권장합니다.
 4. 모델이 없으면 예상 다운로드 용량과 저장 위치를 확인하고 다운로드에 동의합니다.
@@ -55,6 +55,12 @@ LectureScribe는 강의 파일을 여러 개 등록하고 NVIDIA GPU, Intel 내�
 
 Whisper는 NVIDIA GPU에서 CTranslate2/CUDA를, CPU에서 기본적으로 CTranslate2 INT8을 사용합니다. Intel GPU는 별도의 OpenVINO 모델을 사용합니다. 해당 모델이 이미 저장돼 있다면 **CPU → OpenVINO**를 선택해 다시 내려받지 않고 쓸 수 있습니다.
 
+### 드라이버 확인과 CPU 재시도
+
+- **장치 진단**에서 Windows 그래픽 드라이버 버전과 NVIDIA가 지원하는 최대 CUDA 버전을 확인하세요. NVIDIA 가속은 [CUDA 12 호환 드라이버](https://docs.nvidia.com/cuda/archive/12.8.1/cuda-toolkit-release-notes/index.html)가 필요합니다.
+- **NVIDIA 드라이버 업데이트**를 누르면 Windows Update에서 호환되는 그래픽 드라이버를 검색할 수 있습니다. 버전을 확인하고 Windows 설치 마법사를 여세요. 후보가 없으면 [NVIDIA 공식 검색](https://www.nvidia.com/ko-kr/drivers/) 또는 [GeForce MX250용 582.78](https://www.nvidia.com/ko-kr/drivers/details/280039/)을 이용하세요. 설치 후 재부팅하고 다시 검사하세요. **NVIDIA 설치**는 앱의 CUDA 구성 요소를 받는 별도 단계입니다.
+- Intel GPU 전사가 실패하면 대기열에서 실패한 파일을 선택하세요. OpenVINO 모델이 저장돼 있고 CPU가 지원되면 **기존 모델로 CPU 재시도** 버튼이 표시됩니다. 해당 파일만 처음부터 다시 전사하며 다른 대기 항목은 유지됩니다. **장치 진단**에서 최근 실패 단계와 오류도 볼 수 있습니다.
+
 ### 노트북에서 장치 선택하기
 
 - **자동 선택**은 사용 가능한 NVIDIA GPU를 먼저 찾습니다. 8세대 Intel Core 또는 구형 HD/UHD 500·600 계열에서 CUDA를 쓸 수 없으면 CPU를 우선합니다.
@@ -71,9 +77,9 @@ Whisper 계열에는 beam size, VAD, 전문용어 설정을 적용할 수 있습
 
 실제 검증 환경은 **Windows 11 Pro x64 / Intel Core i5-14400F / RAM 48GB / RTX 5060 Ti 8GB급**입니다. 이는 검증한 PC의 사양이며 최소 요구 사양을 의미하지 않습니다. Intel Core i5-14400F에는 내장 GPU가 없어 Intel GPU 추론은 이 PC에서 실기기로 시험하지 못했습니다. Intel GPU를 사용할 때는 호환되는 Intel 그래픽 드라이버가 필요합니다.
 
-[Windows 10/11 x64 설치 파일 다운로드 · v0.4.3 · 121.8 MB →](https://github.com/sungackja/lectureScribe/releases/download/v0.4.3/LectureScribe-v0.4.3-Setup.exe)
+[Windows 10/11 x64 설치 파일 다운로드 · v0.4.4 · 121.8 MB →](https://github.com/sungackja/lectureScribe/releases/download/v0.4.4/LectureScribe-v0.4.4-Setup.exe)
 
-앱을 종료하고 `LectureScribe-v0.4.3-Setup.exe`를 실행합니다. 같은 Windows 계정에 등록된 이전 설치판은 먼저 제거하며 사용자 데이터 폴더의 녹취와 모델, 설정은 그대로 둡니다. 실행 파일이 사용 중이거나 이전 버전 제거에 실패하면 업데이트가 중단됩니다. ZIP으로 직접 압축 해제한 폴더는 자동으로 삭제하지 않습니다.
+앱을 종료하고 `LectureScribe-v0.4.4-Setup.exe`를 실행합니다. 같은 Windows 계정에 등록된 이전 설치판은 먼저 제거하며 사용자 데이터 폴더의 녹취와 모델, 설정은 그대로 둡니다. 실행 파일이 사용 중이거나 이전 버전 제거에 실패하면 업데이트가 중단됩니다. ZIP으로 직접 압축 해제한 폴더는 자동으로 삭제하지 않습니다.
 
 CPU와 Intel GPU용 실행 환경이 포함돼 있습니다. Intel GPU를 사용하려면 호환 드라이버가 필요합니다. NVIDIA 가속에 필요한 구성 요소가 없으면 앱에서 동의를 받고 약 1.26 GB를 한 번 내려받습니다. 중단된 다운로드는 이어받으며 설치 전에 SHA-256을 확인합니다.
 
@@ -179,6 +185,7 @@ LectureScribe/
 
 | 버전 | 주요 변경 |
 |---|---|
+| [0.4.4](https://github.com/sungackja/lectureScribe/releases/tag/v0.4.4) | NVIDIA 드라이버 호환성 진단 및 업데이트 검색, Intel GPU 실패 시 기존 모델로 CPU 재시도, 최근 오류 표시 |
 | [0.4.3](https://github.com/sungackja/lectureScribe/releases/tag/v0.4.3) | Windows 고성능 그래픽 설정 자동 적용, 장치 전환 및 정상 종료 시 원래 설정 복원, 장치 진단에 자동 적용 옵션 추가 |
 | [0.4.2](https://github.com/sungackja/lectureScribe/releases/tag/v0.4.2) | MX250 등 FP16을 사용할 수 없는 GPU 지원, 고성능 NVIDIA 그래픽 장치 열기, 이전 설치판 자동 제거 |
 | [0.4.1](https://github.com/sungackja/lectureScribe/releases/tag/v0.4.1) | Windows 설치 파일 경량화, NVIDIA 선택 설치, Optimus 장치 검색 개선, 구형 노트북 CPU 우선 선택, OpenVINO 모델 재사용과 진단 개선 |
