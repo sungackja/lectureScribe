@@ -13,7 +13,7 @@
   <strong>🪟 Windows</strong> &nbsp; · &nbsp;
   <strong>🌿 로컬 전사</strong> &nbsp; · &nbsp;
   <strong>⚡ NVIDIA · Intel GPU · CPU</strong> &nbsp; · &nbsp;
-  <strong>📦 v0.4.1</strong>
+  <strong>📦 v0.4.2</strong>
 </p>
 
 <p align="center">
@@ -24,9 +24,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sungackja/lectureScribe/releases/download/v0.4.1/LectureScribe-v0.4.1-Setup.exe"><strong>⬇️ Windows 설치 파일 다운로드 · v0.4.1 · 121.8 MB</strong></a>
+  <a href="https://github.com/sungackja/lectureScribe/releases/download/v0.4.2/LectureScribe-v0.4.2-Setup.exe"><strong>⬇️ Windows 설치 파일 다운로드 · v0.4.2 · 121.8 MB</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/sungackja/lectureScribe/releases/tag/v0.4.1">변경 사항 보기</a>
+  <a href="https://github.com/sungackja/lectureScribe/releases/tag/v0.4.2">변경 사항 보기</a>
 </p>
 
 ---
@@ -66,9 +66,11 @@
 <details>
 <summary><strong>🧺 실행과 설치 안내 펼치기</strong></summary>
 
-<a href="https://github.com/sungackja/lectureScribe/releases/download/v0.4.1/LectureScribe-v0.4.1-Setup.exe"><strong>Windows 10/11 x64 설치 파일 다운로드 →</strong></a>
+<a href="https://github.com/sungackja/lectureScribe/releases/download/v0.4.2/LectureScribe-v0.4.2-Setup.exe"><strong>Windows 10/11 x64 설치 파일 다운로드 →</strong></a>
 
-`LectureScribe-v0.4.1-Setup.exe`를 실행해 설치해요. CPU와 Intel GPU용 실행 환경이 포함돼 있어요. NVIDIA 가속에 필요한 구성 요소가 없는 경우에만 동의 후 약 1.26 GB를 한 번 더 받아요.
+앱을 종료하고 `LectureScribe-v0.4.2-Setup.exe`를 실행해요. 같은 Windows 계정에 등록된 이전 설치판은 먼저 제거하고, 녹취와 모델, 설정은 그대로 유지해요. ZIP으로 풀어 둔 폴더는 직접 관리해주세요.
+
+CPU와 Intel GPU용 실행 환경이 포함돼 있어요. NVIDIA 가속에 필요한 구성 요소가 없는 경우에만 동의 후 약 1.26 GB를 한 번 더 받아요.
 
 개발 환경은 Python 3.11 x64에서 `setup.bat`로 설치해요. Qwen은 Python 3.12 또는 uv를 준비하고 `setup_qwen.bat`로 별도 환경을 설치해요.
 
@@ -156,9 +158,11 @@ CLOVA 텍스트는 정답지가 아니며, 이 값은 텍스트 간 차이예요
 <details>
 <summary><strong>사용 전에 알아둘 점이 있나요?</strong></summary>
 
-준비된 NVIDIA GPU를 먼저 사용해요. 8세대 Intel Core 노트북에서 CUDA를 쓸 수 없으면 CPU를 우선해요. 장치가 예상과 다르면 **장치 진단 → 장치 다시 검색**을 누르거나 **연산 장치**에서 직접 골라주세요.
+**GeForce MX250**을 사용한다면 **Small → NVIDIA GPU → INT8 + FP32**로 시작해 보세요. **장치 진단**에서 **NVIDIA 설치**가 보이면 먼저 가속 구성 요소를 받아 주세요. [노트북에서 장치 선택하기 →](docs/GUIDE.md#노트북에서-장치-선택하기)
 
-CPU와 Intel GPU는 Whisper 모델에서 사용할 수 있고, Qwen은 NVIDIA GPU 전용이에요. Intel GPU는 호환 드라이버가 필요하며 실제 Intel GPU 장치 검증은 아직 제한적이에요. 앱 내부 영상 재생과 오디오 트랙 선택은 후속 기능이고, Qwen 시간 표시는 60초 청크 범위예요.
+자동 선택은 NVIDIA GPU를 먼저 열고 CUDA가 준비됐는지 확인해요. 8세대 Intel Core 노트북에서 CUDA를 쓸 수 없으면 CPU를 우선해요. 장치가 예상과 다르면 **장치 진단 → 장치 다시 검색**을 누르거나 **연산 장치**에서 직접 골라주세요.
+
+CPU와 Intel GPU는 Whisper 모델에서 사용할 수 있고, Qwen은 BF16을 지원하는 NVIDIA GPU가 필요해요. Intel GPU는 호환 드라이버가 필요하며 실제 Intel GPU 장치 검증은 아직 제한적이에요. 앱 내부 영상 재생과 오디오 트랙 선택은 후속 기능이고, Qwen 시간 표시는 60초 청크 범위예요.
 
 [현재 한계와 후속 기능 →](docs/GUIDE.md#현재-한계와-후속-기능)
 
@@ -168,7 +172,7 @@ CPU와 Intel GPU는 Whisper 모델에서 사용할 수 있고, Qwen은 NVIDIA GP
 
 <p align="center">
   <strong>오늘의 강의가, 내일의 노트가 되도록 🌷</strong><br>
-  <sub>LectureScribe · v0.4.1 · 2026.12.13</sub><br>
+  <sub>LectureScribe · v0.4.2 · 2026.12.13</sub><br>
   <a href="docs/GUIDE.md">전체 프로그램 안내</a>
 </p>
 
