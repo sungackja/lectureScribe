@@ -2,7 +2,7 @@
 
 **강의 영상과 음성을 내 PC에서 녹취하고, 수정한 결과를 문서와 자막으로 저장하는 Windows 프로그램입니다.**
 
-**v0.4.2** · Windows 10/11 x64 · 2026-12-13
+**v0.4.3** · Windows 10/11 x64 · 2026-12-13
 
 이 저장소는 LectureScribe의 제작 내용과 사용 방법, Windows 설치 파일을 제공합니다. 모델·강의 원본·녹취 원문은 포함하지 않습니다.
 
@@ -31,7 +31,7 @@ LectureScribe는 강의 파일을 여러 개 등록하고 NVIDIA GPU, Intel 내�
 
 ## 사용하는 순서
 
-1. [Windows 설치 파일을 내려받아](https://github.com/sungackja/lectureScribe/releases/download/v0.4.2/LectureScribe-v0.4.2-Setup.exe) 실행하고, 설치가 끝나면 LectureScribe를 엽니다.
+1. [Windows 설치 파일을 내려받아](https://github.com/sungackja/lectureScribe/releases/download/v0.4.3/LectureScribe-v0.4.3-Setup.exe) 실행하고, 설치가 끝나면 LectureScribe를 엽니다.
 2. 강의 영상이나 음성 파일을 추가합니다.
 3. 모델과 언어를 선택합니다. 처음에는 **Large-v3 Turbo / 한국어 / 자동 선택**을 권장합니다.
 4. 모델이 없으면 예상 다운로드 용량과 저장 위치를 확인하고 다운로드에 동의합니다.
@@ -60,7 +60,8 @@ Whisper는 NVIDIA GPU에서 CTranslate2/CUDA를, CPU에서 기본적으로 CTran
 - **자동 선택**은 사용 가능한 NVIDIA GPU를 먼저 찾습니다. 8세대 Intel Core 또는 구형 HD/UHD 500·600 계열에서 CUDA를 쓸 수 없으면 CPU를 우선합니다.
 - **GeForce MX250**에서는 **장치 진단 → NVIDIA 설치**가 보이면 가속 구성 요소를 설치하고 **Small → NVIDIA GPU → INT8 + FP32**로 짧은 음성을 전사해 보세요. [CTranslate2 연산 정밀도](https://opennmt.net/CTranslate2/quantization.html)에 따라 사용할 수 있는 항목만 표시합니다. 메모리가 부족하면 CPU를 선택하세요. Qwen은 BF16을 지원하는 NVIDIA GPU가 필요합니다.
 - **자동 선택**과 **NVIDIA GPU** 모드는 시작할 때 Windows의 고성능 GPU 목록에서 NVIDIA 장치를 찾아 잠시 연 뒤 CUDA를 초기화합니다. 전원 모드를 변경했다면 **장치 진단 → 장치 다시 검색**을 누릅니다.
-- GPU가 보이지 않으면 **장치 진단 → Windows 그래픽 설정 열기**에서 설치한 `LectureScribe.exe`에 고성능을 지정하고 앱을 다시 시작하세요. Windows 장치 관리자에서 사용 중지된 장치, 누락된 드라이버, 제조사 전원 제한은 별도 확인이 필요합니다.
+- **Windows 고성능 자동 적용**은 설치판에서 기본으로 켜져 있습니다. 자동 선택과 NVIDIA GPU 모드에서는 전사 프로세스를 열기 전에 현재 Windows 계정의 LectureScribe.exe에만 적용합니다. CPU 또는 Intel GPU를 선택하거나 정상 종료하면 이전 설정을 복원합니다. 강제 종료로 설정이 남았을 때는 같은 위치의 프로그램을 다시 열고 정상 종료하세요.
+- **장치 진단**에서 고성능 설정의 적용 상태를 확인하거나 자동 적용을 끌 수 있습니다. 그래픽 기본 설정과 CUDA 사용 가능 여부는 별도로 표시합니다. GPU가 계속 보이지 않으면 Windows 장치 관리자에서 외장 GPU와 드라이버 상태를 확인하세요.
 - 진단의 `nvidia_wake.opened`는 NVIDIA 그래픽 장치를 열었는지, `cuda_install_available`은 구성 요소를 설치할 수 있는지, `gpu_ready`는 CUDA가 준비됐는지 알려줍니다. 실제 추론은 전사가 완료된 후 확인할 수 있습니다.
 - **연산 장치**에서 NVIDIA GPU, Intel 내장 GPU 또는 CPU를 직접 지정할 수 있습니다. 전사에 실패하면 **장치 진단 → 진단 복사**로 인식된 장치와 상태를 확인하세요.
 
@@ -70,9 +71,9 @@ Whisper 계열에는 beam size, VAD, 전문용어 설정을 적용할 수 있습
 
 실제 검증 환경은 **Windows 11 Pro x64 / Intel Core i5-14400F / RAM 48GB / RTX 5060 Ti 8GB급**입니다. 이는 검증한 PC의 사양이며 최소 요구 사양을 의미하지 않습니다. Intel Core i5-14400F에는 내장 GPU가 없어 Intel GPU 추론은 이 PC에서 실기기로 시험하지 못했습니다. Intel GPU를 사용할 때는 호환되는 Intel 그래픽 드라이버가 필요합니다.
 
-[Windows 10/11 x64 설치 파일 다운로드 · v0.4.2 · 121.8 MB →](https://github.com/sungackja/lectureScribe/releases/download/v0.4.2/LectureScribe-v0.4.2-Setup.exe)
+[Windows 10/11 x64 설치 파일 다운로드 · v0.4.3 · 121.8 MB →](https://github.com/sungackja/lectureScribe/releases/download/v0.4.3/LectureScribe-v0.4.3-Setup.exe)
 
-앱을 종료하고 `LectureScribe-v0.4.2-Setup.exe`를 실행합니다. 같은 Windows 계정에 등록된 이전 설치판은 먼저 제거하며 사용자 데이터 폴더의 녹취와 모델, 설정은 그대로 둡니다. 실행 파일이 사용 중이거나 이전 버전 제거에 실패하면 업데이트가 중단됩니다. ZIP으로 직접 압축 해제한 폴더는 자동으로 삭제하지 않습니다.
+앱을 종료하고 `LectureScribe-v0.4.3-Setup.exe`를 실행합니다. 같은 Windows 계정에 등록된 이전 설치판은 먼저 제거하며 사용자 데이터 폴더의 녹취와 모델, 설정은 그대로 둡니다. 실행 파일이 사용 중이거나 이전 버전 제거에 실패하면 업데이트가 중단됩니다. ZIP으로 직접 압축 해제한 폴더는 자동으로 삭제하지 않습니다.
 
 CPU와 Intel GPU용 실행 환경이 포함돼 있습니다. Intel GPU를 사용하려면 호환 드라이버가 필요합니다. NVIDIA 가속에 필요한 구성 요소가 없으면 앱에서 동의를 받고 약 1.26 GB를 한 번 내려받습니다. 중단된 다운로드는 이어받으며 설치 전에 SHA-256을 확인합니다.
 
@@ -178,6 +179,7 @@ LectureScribe/
 
 | 버전 | 주요 변경 |
 |---|---|
+| [0.4.3](https://github.com/sungackja/lectureScribe/releases/tag/v0.4.3) | Windows 고성능 그래픽 설정 자동 적용, 장치 전환 및 정상 종료 시 원래 설정 복원, 장치 진단에 자동 적용 옵션 추가 |
 | [0.4.2](https://github.com/sungackja/lectureScribe/releases/tag/v0.4.2) | MX250 등 FP16을 사용할 수 없는 GPU 지원, 고성능 NVIDIA 그래픽 장치 열기, 이전 설치판 자동 제거 |
 | [0.4.1](https://github.com/sungackja/lectureScribe/releases/tag/v0.4.1) | Windows 설치 파일 경량화, NVIDIA 선택 설치, Optimus 장치 검색 개선, 구형 노트북 CPU 우선 선택, OpenVINO 모델 재사용과 진단 개선 |
 | 0.4.0 | NVIDIA·Intel GPU·CPU 자동 선택 및 수동 지정, CPU INT8 Whisper, Intel GPU OpenVINO Whisper |
