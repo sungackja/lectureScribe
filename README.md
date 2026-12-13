@@ -13,7 +13,7 @@
   <strong>🪟 Windows</strong> &nbsp; · &nbsp;
   <strong>🌿 로컬 전사</strong> &nbsp; · &nbsp;
   <strong>⚡ NVIDIA · Intel GPU · CPU</strong> &nbsp; · &nbsp;
-  <strong>📦 v0.4.0</strong>
+  <strong>📦 v0.4.1</strong>
 </p>
 
 <p align="center">
@@ -24,9 +24,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sungackja/lectureScribe/releases/latest/download/LectureScribe-v0.4.0-Windows.zip"><strong>⬇️ Windows 프로그램 다운로드 · v0.4.0</strong></a>
+  <a href="https://github.com/sungackja/lectureScribe/releases/download/v0.4.1/LectureScribe-v0.4.1-Setup.exe"><strong>⬇️ Windows 설치 파일 다운로드 · v0.4.1 · 121.8 MB</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/sungackja/lectureScribe/releases/latest">변경 사항 보기</a>
+  <a href="https://github.com/sungackja/lectureScribe/releases/tag/v0.4.1">변경 사항 보기</a>
 </p>
 
 ---
@@ -60,15 +60,15 @@
 
 첫 모델 다운로드는 용량과 저장 위치를 확인하고 동의한 뒤 진행해요. 다운로드가 끝난 모델은 로컬에서 재사용해요.
 
-> **처음이라면** Large-v3 Turbo · 한국어 · FP16으로 시작해보세요.
+> **처음이라면** Large-v3 Turbo · 한국어 · 자동 선택으로 시작해보세요.
 > 전사가 끝나면 TXT · DOCX · JSON이 자동으로 저장돼요.
 
 <details>
 <summary><strong>🧺 실행과 설치 안내 펼치기</strong></summary>
 
-<a href="https://github.com/sungackja/lectureScribe/releases/latest/download/LectureScribe-v0.4.0-Windows.zip"><strong>Windows 10/11 x64 휴대용 프로그램 다운로드 →</strong></a>
+<a href="https://github.com/sungackja/lectureScribe/releases/download/v0.4.1/LectureScribe-v0.4.1-Setup.exe"><strong>Windows 10/11 x64 설치 파일 다운로드 →</strong></a>
 
-ZIP 파일을 압축 해제한 뒤 `LectureScribe\LectureScribe.exe`를 실행해요. 실행 파일만 따로 옮기지 말고 `_internal` 폴더를 포함한 전체 `LectureScribe` 폴더를 유지해주세요. 전사 모델은 첫 사용 때 별도로 내려받아요.
+`LectureScribe-v0.4.1-Setup.exe`를 실행해 설치해요. CPU와 Intel GPU용 실행 환경이 포함돼 있어요. NVIDIA 가속에 필요한 구성 요소가 없는 경우에만 동의 후 약 1.26 GB를 한 번 더 받아요.
 
 개발 환경은 Python 3.11 x64에서 `setup.bat`로 설치해요. Qwen은 Python 3.12 또는 uv를 준비하고 `setup_qwen.bat`로 별도 환경을 설치해요.
 
@@ -107,10 +107,10 @@ CLOVA 텍스트는 정답지가 아니며, 이 값은 텍스트 간 차이예요
 ## 🛠️ 작은 화면 뒤의 구조
 
 <p align="center">
-  <strong>PySide6 화면</strong> → <strong>별도 GPU 작업 프로세스</strong> → <strong>문서와 자막</strong>
+  <strong>PySide6 화면</strong> → <strong>별도 전사 프로세스</strong> → <strong>문서와 자막</strong>
 </p>
 
-화면과 GPU 작업을 나누고, 모델은 작업 프로세스에서 재사용해요. 녹취 원본과 수정본을 따로 보관하고 중지한 작업의 부분 결과도 남겨요.
+화면과 전사 작업을 나누고, 모델은 작업 프로세스에서 재사용해요. 녹취 원본과 수정본을 따로 보관하고 중지한 작업의 부분 결과도 남겨요.
 
 <details>
 <summary><strong>🧩 기술 · 모델 · 저장 위치 자세히 보기</strong></summary>
@@ -118,11 +118,11 @@ CLOVA 텍스트는 정답지가 아니며, 이 값은 텍스트 간 차이예요
 | 구성 | 사용 기술 |
 | :--- | :--- |
 | 데스크톱 화면 | PySide6 / Qt |
-| Whisper 추론 | faster-whisper / CTranslate2 |
+| Whisper 추론 | faster-whisper / CTranslate2 · OpenVINO GenAI |
 | Qwen 추론 | Qwen-ASR / PyTorch |
 | 영상·음성 처리 | PyAV |
 | Word 내보내기 | python-docx |
-| Windows 배포 | PyInstaller |
+| Windows 배포 | PyInstaller · Inno Setup |
 
 모델은 **Turbo · Small · Medium · Large-v3 · Qwen3-ASR-1.7B**를 지원해요. 기본 데이터 저장 위치는 `%LOCALAPPDATA%\LectureScribe`예요.
 
@@ -156,7 +156,9 @@ CLOVA 텍스트는 정답지가 아니며, 이 값은 텍스트 간 차이예요
 <details>
 <summary><strong>사용 전에 알아둘 점이 있나요?</strong></summary>
 
-장치 자동 선택은 NVIDIA GPU, Intel GPU, CPU 순서예요. CPU와 Intel GPU는 Whisper 모델에서 사용할 수 있고, Qwen은 NVIDIA GPU 전용이에요. Intel GPU는 호환 드라이버가 필요하며 실제 Intel GPU 장치 검증은 아직 제한적이에요. 앱 내부 영상 재생과 오디오 트랙 선택은 후속 기능이고, Qwen 시간 표시는 60초 청크 범위예요.
+준비된 NVIDIA GPU를 먼저 사용해요. 8세대 Intel Core 노트북에서 CUDA를 쓸 수 없으면 CPU를 우선해요. 장치가 예상과 다르면 **장치 진단 → 장치 다시 검색**을 누르거나 **연산 장치**에서 직접 골라주세요.
+
+CPU와 Intel GPU는 Whisper 모델에서 사용할 수 있고, Qwen은 NVIDIA GPU 전용이에요. Intel GPU는 호환 드라이버가 필요하며 실제 Intel GPU 장치 검증은 아직 제한적이에요. 앱 내부 영상 재생과 오디오 트랙 선택은 후속 기능이고, Qwen 시간 표시는 60초 청크 범위예요.
 
 [현재 한계와 후속 기능 →](docs/GUIDE.md#현재-한계와-후속-기능)
 
@@ -166,7 +168,7 @@ CLOVA 텍스트는 정답지가 아니며, 이 값은 텍스트 간 차이예요
 
 <p align="center">
   <strong>오늘의 강의가, 내일의 노트가 되도록 🌷</strong><br>
-  <sub>LectureScribe · v0.4.0 · 2026.10.19</sub><br>
+  <sub>LectureScribe · v0.4.1 · 2026.12.13</sub><br>
   <a href="docs/GUIDE.md">전체 프로그램 안내</a>
 </p>
 
